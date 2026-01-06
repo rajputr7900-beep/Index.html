@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Website for Ethical Hacking</title>
+</head>
+<body>
+
+    <h1>Upload Video & Image</h1>
+
+    <input 
+        type="file" 
+        id="file-input" 
+        accept="image/*,video/*" 
+        capture="environment"
+    >
+
+    <br><br>
+
+    <button id="upload-btn">Upload</button>
+
+    <script>
+        const fileInput = document.getElementById('file-input');
+        const uploadBtn = document.getElementById('upload-btn');
+
+        uploadBtn.addEventListener('click', async () => {
+            const file = fileInput.files[0];
+
+            if (!file) {
+                alert('Please select a file');
+                return;
+            }
+
+            console.log('File selected:', file);
+
+            // FormData object
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                const response = await fetch('/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    throw new Error('Upload failed');
+                }
+
+                const data = await response.json();
+                console.log('Server response:', data);
+
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error uploading file');
+            }
+        });
+    </script>
+
+</body>
+</html>
